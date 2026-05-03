@@ -17,7 +17,7 @@ type PwshParams struct {
 	WorkDir string `json:"work_dir"`
 }
 
-func NewPwshTool() tool.InvokableTool {
+func NewPwshTool(ctx context.Context) *PwshTool {
 	return &PwshTool{}
 }
 
@@ -32,7 +32,7 @@ func (pwsh *PwshTool) Info(ctx context.Context) (*schema.ToolInfo, error) {
 					Desc:     "要执行的pwsh命令",
 					Required: true,
 				},
-				"workDir": {
+				"work_dir": {
 					Type:     "string",
 					Desc:     "当前所在目录",
 					Required: false,
@@ -47,7 +47,7 @@ func (pwsh *PwshTool) InvokableRun(ctx context.Context, argumentsInJSON string, 
 		return "", err
 	}
 
-	cmd := exec.CommandContext(ctx, "pwsh", "-NoProfile", "-Command", params.Command)
+	cmd := exec.CommandContext(ctx, "pwsh", "-Command", params.Command)
 	if params.WorkDir != "" {
 		cmd.Dir = params.WorkDir
 	}

@@ -1,4 +1,4 @@
-module ReActwithGraph
+module ReAct
 
 go 1.25.1
 

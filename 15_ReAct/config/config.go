@@ -5,7 +5,7 @@ import (
 	"go.uber.org/zap"
 )
 
-type AgentConfig struct {
+type ReActConfig struct {
 	LLMConfig LLMConfig `mapstructure:"llmconfig" yaml:"llmconfig"`
 }
 
@@ -16,7 +16,7 @@ type LLMConfig struct {
 }
 
 // NewConfig 加载完毕后直接把结构体返回
-func NewConfig() (*AgentConfig, error) {
+func NewConfig() (*ReActConfig, error) {
 	v := viper.New()
 	v.SetConfigName("config")
 	v.SetConfigType("yaml")
@@ -28,7 +28,7 @@ func NewConfig() (*AgentConfig, error) {
 	}
 
 	// 直接分配一个实例
-	tmp := new(AgentConfig)
+	tmp := new(ReActConfig)
 	if err := v.Unmarshal(tmp); err != nil {
 		zap.S().Errorw("Failed to unmarshal config", "error", err.Error())
 		return nil, err
