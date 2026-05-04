@@ -35,7 +35,7 @@ func main() {
 			return map[string]string{"role": "normal", "content": input["content"]}, nil
 		})
 	if err := subGraph.AddLambdaNode("router", routerLambda); err != nil {
-		log.Fatalf("添加router节点失败：%v", err)
+		log.Fatalf("创建router节点失败：%v", err)
 		return
 	}
 
@@ -121,7 +121,8 @@ func main() {
 		map[string]bool{
 			"sex":    true,
 			"normal": true,
-		}))
+		}),
+	)
 
 	// ============================创建主图============================
 	mainGraph := compose.NewGraph[map[string]string, *schema.Message]()
@@ -189,7 +190,8 @@ func main() {
 		map[string]bool{
 			"nochat":   true,
 			"subGraph": true,
-		}))
+		}),
+	)
 
 	// 编译图
 	runner, err := mainGraph.Compile(ctx)

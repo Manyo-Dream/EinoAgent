@@ -30,4 +30,4 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
-15_ReAct/config/*.yaml
+15_ReAct/config/config.yaml

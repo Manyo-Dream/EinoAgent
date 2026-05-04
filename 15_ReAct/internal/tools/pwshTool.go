@@ -54,7 +54,7 @@ func (pwsh *PwshTool) InvokableRun(ctx context.Context, argumentsInJSON string, 
 
 	output, err := cmd.CombinedOutput()
 	if err != nil {
-		return string(output), err
+		return string(output), nil
 	}
 	return string(output), nil
 }

@@ -72,18 +72,20 @@ func main() {
 	}
 
 	// 加入分支节点
+	modelPostBranchCondition := func(ctx context.Context, input string) (output string, err error) {
+		switch input {
+		case "1+1是多少？":
+			return "lambda1", nil
+		case "1+2是多少？":
+			return "lambda2", nil
+		case "1+3是多少？":
+			return "lambda3", nil
+		}
+		return compose.END, nil
+	}
+
 	err = g.AddBranch("lambda0", compose.NewGraphBranch(
-		func(ctx context.Context, input string) (output string, err error) {
-			switch input {
-			case "1+1是多少？":
-				return "lambda1", nil
-			case "1+2是多少？":
-				return "lambda2", nil
-			case "1+3是多少？":
-				return "lambda3", nil
-			}
-			return compose.END, nil
-		},
+		modelPostBranchCondition,
 		map[string]bool{
 			"lambda1":   true,
 			"lambda2":   true,

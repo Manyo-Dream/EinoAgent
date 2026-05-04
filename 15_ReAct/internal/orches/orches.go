@@ -14,7 +14,7 @@ import (
 	"github.com/cloudwego/eino/schema"
 )
 
-func NewReActGraph(ctx context.Context, config *config.ReActConfig) (compose.Runnable[[]*schema.Message, *schema.Message], error) {
+func NewReAct(ctx context.Context, config *config.ReActConfig, state *states.State) (compose.Runnable[[]*schema.Message, *schema.Message], error) {
 	// 初始化模型
 	chathModel, err := models.NewChatModel(ctx, config)
 	if err != nil {
@@ -45,19 +45,21 @@ func NewReActGraph(ctx context.Context, config *config.ReActConfig) (compose.Run
 	graph := compose.NewGraph[[]*schema.Message, *schema.Message](
 		compose.WithGenLocalState(
 			func(ctx context.Context) *states.State {
-				return states.NewReActState(ctx, 10)
+				return state
 			}),
 	)
 
 	// 在图中添加节点
 	// 添加chat
-	err = graph.AddChatModelNode("chat_model", chathModelWithTools, compose.WithStatePreHandler(lambdas.ModelPreHandle))
+	err = graph.AddChatModelNode("chat_model", chathModelWithTools,
+		compose.WithStatePreHandler(lambdas.ModelPreHandle),
+		compose.WithStatePostHandler(lambdas.ModelPostHandle))
 	if err != nil {
 		return nil, err
 	}
 
 	// 添加tool
-	err = graph.AddToolsNode("tools", toolsNode, compose.WithStatePreHandler(lambdas.ToolPreHandle))
+	err = graph.AddToolsNode("tools", toolsNode)
 	if err != nil {
 		return nil, err
 	}
